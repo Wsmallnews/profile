@@ -46,8 +46,8 @@ class ProfileServiceProvider extends PackageServiceProvider
             plugin: null,
         ));
 
-        // 区划服务（容器单例，app('sn-profile') / Profile facade）
-        $this->app->singleton('sn-profile', fn ($app) => $app->make(RegionService::class));
+        // 区划服务（容器单例，RegionService::class / RegionService facade）
+        $this->app->singleton(RegionService::class);
 
         // 前台组件命名空间：<livewire:sn-profile::components.xxx>
         Livewire::addNamespace(namespace: 'sn-profile', classNamespace: 'Wsmallnews\Profile\Livewire');

@@ -3,7 +3,6 @@
 namespace Wsmallnews\Profile\Facades;
 
 use Illuminate\Support\Facades\Facade;
-use Wsmallnews\Profile\Services\RegionService;
 
 /**
  * @method static array<string, string> countries() 支持的国家列表（code => 本地化名称）
@@ -12,12 +11,12 @@ use Wsmallnews\Profile\Services\RegionService;
  * @method static int divisionDepth(string $countryCode) 国家区划级联深度（UI 预分配 tab 用）
  * @method static string locale()
  *
- * @see RegionService
+ * @see \Wsmallnews\Profile\Services\RegionService
  */
-class Profile extends Facade
+class RegionService extends Facade
 {
     protected static function getFacadeAccessor(): string
     {
-        return 'sn-profile';
+        return \Wsmallnews\Profile\Services\RegionService::class;
     }
 }
