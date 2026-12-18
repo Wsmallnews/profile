@@ -3,7 +3,7 @@
 namespace Wsmallnews\Profile\Support;
 
 /**
- * profile 包工具（用户附属资料域：无 scopeable——归属随 owner User/Member，与 user/member 包同构）
+ * profile 包工具（用户附属资料域：不带 site/partition——归属随 owner User/Member，与 user/member 包同构）
  */
 class Utils
 {
@@ -15,7 +15,7 @@ class Utils
      */
     public static function getConfig(?string $name = null, mixed $default = null): mixed
     {
-        return config('sn-profile' . ($name ? '.' . $name : ''), $default);
+        return config('sn.profile' . ($name ? '.' . $name : ''), $default);
     }
 
     /**

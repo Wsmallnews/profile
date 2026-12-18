@@ -12,7 +12,7 @@ class ProfileInstallCommand extends PackageInstallCommand
     protected function afterPublish(): void
     {
         // 站点支持中国时自动导入四级区划数据
-        $supported = (array) config('sn-profile.supported_countries', []);
+        $supported = (array) config('sn.profile.supported_countries', []);
 
         if (in_array('CN', $supported, true) || $supported === []) {
             Artisan::call('profile:import-regions', ['--force' => true]);

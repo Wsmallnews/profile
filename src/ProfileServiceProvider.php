@@ -14,11 +14,14 @@ use Wsmallnews\Profile\Commands\ImportRegionsCommand;
 use Wsmallnews\Profile\Commands\ProfileInstallCommand;
 use Wsmallnews\Profile\Services\RegionService;
 use Wsmallnews\Profile\Support\Utils;
+use Wsmallnews\Support\Concerns\RegistersSnConfig;
 use Wsmallnews\Support\Features\Modules\Module;
 use Wsmallnews\Support\Features\Modules\ModuleRegistry;
 
 class ProfileServiceProvider extends PackageServiceProvider
 {
+    use RegistersSnConfig;
+
     public static string $name = 'sn-profile';
 
     public static string $viewNamespace = 'sn-profile';
@@ -32,7 +35,6 @@ class ProfileServiceProvider extends PackageServiceProvider
          */
         $package->name(static::$name)
             ->hasCommands($this->getCommands())
-            ->hasConfigFile()
             ->hasMigrations($this->getMigrations())
             ->hasTranslations()
             ->hasViews(static::$viewNamespace);
@@ -40,9 +42,10 @@ class ProfileServiceProvider extends PackageServiceProvider
 
     public function packageRegistered(): void
     {
+        $this->registerSnConfig();
         ModuleRegistry::register(new Module(
             id: static::$name,
-            namespace: 'Wsmallnews\Profile',
+            namespace: 'Wsmallnews\\Profile',
             plugin: null,
         ));
 
