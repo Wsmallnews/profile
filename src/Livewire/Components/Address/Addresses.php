@@ -67,6 +67,7 @@ class Addresses extends Base implements HasActions, HasForms
 
                 return $address;
             })
+            ->databaseTransaction()
             ->successNotificationTitle(__('sn-profile::profile.address.create_success'));
     }
 
@@ -86,6 +87,7 @@ class Addresses extends Base implements HasActions, HasForms
 
                 return $record;
             })
+            ->databaseTransaction()
             ->successNotificationTitle(__('sn-profile::profile.address.edit_success'))
             ->link();
     }
@@ -98,6 +100,7 @@ class Addresses extends Base implements HasActions, HasForms
             ->action(function (Address $record): void {
                 $record->setDefault();
             })
+            ->databaseTransaction()
             ->link();
     }
 
@@ -106,6 +109,7 @@ class Addresses extends Base implements HasActions, HasForms
         return DeleteAction::make('delete')
             ->label(__('sn-profile::profile.address.delete'))
             ->record(fn (array $arguments) => $this->findAddress($arguments))
+            ->databaseTransaction()
             ->successNotificationTitle(__('sn-profile::profile.address.delete_success'))
             ->link();
     }

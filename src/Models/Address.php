@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
-use Illuminate\Support\Facades\DB;
 use Wsmallnews\Support\Support\Utils as SupportUtils;
 
 /**
@@ -35,15 +34,13 @@ class Address extends Model
      */
     public function setDefault(): void
     {
-        DB::transaction(function () {
-            static::query()
-                ->where('owner_type', $this->owner_type)
-                ->where('owner_id', $this->owner_id)
-                ->where('id', '!=', $this->id)
-                ->update(['is_default' => false]);
+        static::query()
+            ->where('owner_type', $this->owner_type)
+            ->where('owner_id', $this->owner_id)
+            ->where('id', '!=', $this->id)
+            ->update(['is_default' => false]);
 
-            $this->update(['is_default' => true]);
-        });
+        $this->update(['is_default' => true]);
     }
 
     /**
